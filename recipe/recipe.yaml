@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: django-todo
-  version: "2.7.0"
+  version: "2.7.2"
 
 package:
   name: ${{ name|lower }}
@@ -11,10 +11,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/d/django-todo/django_todo-${{ version }}.tar.gz
-  sha256: 7390915d2460e7298f1d33c217c64d675ffbd009cb4aea03e4404628bf8dda0c
+  sha256: 3a7c610a4451665f0919cd25bfa22d93826a112a9f0811051572b19568b357a3
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -35,13 +35,13 @@ requirements:
     - html2text
 
 tests:
-- python:
-    imports:
-      - todo
-    pip_check: true
-    python_version:
-      - ${{ python_min }}.*
-      - "*"
+  - python:
+      imports:
+        - todo
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: A multi-user, multi-group task management and assignment system for Django.
